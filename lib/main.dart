@@ -1,4 +1,4 @@
-import 'package:counter/screens/home.dart';
+import 'package:counter/screens/counter.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     // return Scaffold()
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Home(),
+      home: CounterPage(initialValue: 10,),
     );
   }
 }
