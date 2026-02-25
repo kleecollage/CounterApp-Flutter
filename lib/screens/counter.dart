@@ -39,14 +39,32 @@ class CounterPageState extends State<CounterPage> {
         backgroundColor: Colors.limeAccent,
       ),
       body: Center(child: Text('$counter', style: TextStyle(fontSize: 40))),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          counter++;
-          setState(() {});
-          log('Counter: $counter');
-        },
-        backgroundColor: Colors.yellowAccent,
-        child: Icon(Icons.add, color: Colors.deepPurple),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          FloatingActionButton(
+            onPressed: () {
+              counter--;
+              setState(() {});
+              log('Counter: $counter');
+            },
+            backgroundColor: Colors.yellowAccent,
+            child: const Icon(Icons.minimize, color: Colors.deepOrange),
+          ),
+          const SizedBox(width: 20, height: 20,), // 'Spacer'
+          FloatingActionButton(
+            onPressed: () {
+              counter++;
+              setState(() {});
+              log('Counter: $counter');
+            },
+            backgroundColor: Colors.yellowAccent,
+            child: const Icon(Icons.add, color: Colors.deepOrange),
+          ),
+
+
+        ],
       ),
     );
   }
